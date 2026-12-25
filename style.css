@@ -1,0 +1,2630 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080c12;
+    color: white;
+    font-family: Georgia, serif;
+    overflow: hidden;
+}
+
+#bienvenida {
+    width: 100%;
+    min-height: 100dvh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(
+        ellipse at center,
+        #253b32,
+        #080c12
+    );
+}
+
+.contenido-bienvenida {
+    text-align: center;
+    padding: 30px;
+    max-width: 700px;
+}
+
+.subtitulo {
+    color: #d4b478;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    font-size: 12px;
+}
+
+h1 {
+    font-size: clamp(40px, 8vw, 80px);
+    color: #f5e4c3;
+    margin-top: 20px;
+}
+
+h2 {
+    font-size: 24px;
+    font-weight: normal;
+    font-style: italic;
+    color: #d4b478;
+    margin-top: 10px;
+}
+
+p {
+    color: #ddd;
+    font-size: 18px;
+    line-height: 1.8;
+    margin: 30px 0;
+}
+
+#btnEntrar {
+    padding: 16px 30px;
+    border: 1px solid #d4b478;
+    border-radius: 8px;
+    background: transparent;
+    color: #f5e4c3;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.4s;
+}
+
+#btnEntrar:hover {
+    background: #d4b478;
+    color: #171717;
+    box-shadow: 0 0 25px #d4b47566;
+}
+
+.oculto {
+    display: none !important;
+}
+
+#cabana {
+    width: 100%;
+    height: 100dvh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #100704;
+    overflow: hidden;
+}
+
+#escenario {
+    position: relative;
+    width: min(100vw, 177.78dvh);
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+}
+
+#imagenCabana {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    user-select: none;
+    pointer-events: none;
+}
+
+#nieve {
+    position: absolute;
+    top: 16%;
+    left: 40%;
+    width: 33%;
+    height: 38%;
+
+    right: auto;
+    bottom: auto;
+
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.copo {
+    position: absolute;
+    top: -5%;
+
+    background: #ffffff;
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 3px #ffffff,
+        0 0 6px #8adfff;
+
+    animation: caerNieve linear infinite;
+}
+
+@keyframes caerNieve {
+    0% {
+        top: -5%;
+        transform: translateX(0);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    50% {
+        transform: translateX(8px);
+    }
+
+    90% {
+        opacity: 1;
+    }
+
+    100% {
+        top: 105%;
+        transform: translateX(-8px);
+        opacity: 0;
+    }
+}
+
+/* =========================
+   LUCES NAVIDEÑAS
+========================= */
+
+/* =========================
+   LUCES NAVIDEÑAS
+========================= */
+
+#lucesNavidenas {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.luz {
+    position: absolute;
+
+    width: clamp(4px, 0.65vw, 11px);
+    aspect-ratio: 1;
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        #ffffff 5%,
+        var(--color) 45%,
+        transparent 100%
+    );
+
+    box-shadow:
+        0 0 5px #ffffff,
+        0 0 10px var(--color),
+        0 0 20px var(--color),
+        0 0 35px var(--color);
+
+    transform: translate(-50%, -50%);
+
+    animation: parpadear var(--duracion)
+        ease-in-out infinite;
+}
+
+/* Resplandor alrededor de cada luz */
+
+.luz::before {
+    content: "";
+    position: absolute;
+    inset: -150%;
+
+    background: radial-gradient(
+        circle,
+        var(--color),
+        transparent 70%
+    );
+
+    opacity: 0.35;
+    border-radius: 50%;
+}
+
+/* Destellos en forma de estrella */
+
+.luz.destello::after {
+    content: "✦";
+
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    color: #ffffff;
+    font-size: clamp(12px, 1.5vw, 25px);
+
+    text-shadow:
+        0 0 5px #ffffff,
+        0 0 12px var(--color),
+        0 0 20px var(--color);
+
+    animation: estrella 3s ease-in-out infinite;
+}
+
+@keyframes parpadear {
+    0%, 100% {
+        opacity: 0.65;
+        transform: translate(-50%, -50%) scale(0.85);
+    }
+
+    50% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.25);
+        filter: brightness(1.5);
+    }
+}
+
+@keyframes estrella {
+    0%, 100% {
+        opacity: 0;
+        transform: translate(-50%, -50%)
+            scale(0.3) rotate(0deg);
+    }
+
+    50% {
+        opacity: 1;
+        transform: translate(-50%, -50%)
+            scale(1) rotate(45deg);
+    }
+}
+
+/* =========================
+   RESPLANDOR DE LA CHIMENEA
+========================= */
+
+#resplandorChimenea {
+    position: absolute;
+
+    left: 14%;
+    top: 44%;
+
+    width: 16%;
+    height: 25%;
+
+    background: radial-gradient(
+        ellipse,
+        rgba(255, 230, 80, 0.95) 0%,
+        rgba(255, 145, 0, 0.85) 25%,
+        rgba(255, 60, 0, 0.55) 50%,
+        transparent 75%
+    );
+
+    border-radius: 50%;
+    mix-blend-mode: screen;
+    filter: blur(8px);
+    pointer-events: none;
+
+    animation: fuego 3s ease-in-out infinite alternate;
+}
+
+
+/* BRASAS DE LA CHIMENEA */
+
+#brasas {
+    position: absolute;
+
+    left: 17%;
+    top: 45%;
+
+    width: 9%;
+    height: 20%;
+
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.brasa {
+    position: absolute;
+    bottom: 0;
+
+    border-radius: 50%;
+    background: #ffdd55;
+
+    box-shadow:
+        0 0 5px #ffdd00,
+        0 0 10px #ff8800,
+        0 0 15px #ff3300;
+
+    animation: subirBrasa linear infinite;
+}
+
+@keyframes subirBrasa {
+    0% {
+        transform: translate(0, 0) scale(1);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 1;
+    }
+
+    50% {
+        transform: translate(8px, -5vw) scale(0.8);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(-10px, -12vw) scale(0.1);
+        opacity: 0;
+    }
+}
+
+/* =========================
+   OBJETOS INTERACTIVOS
+========================= */
+
+#interacciones {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.puntoInteractivo {
+    position: absolute;
+
+    width: clamp(28px, 3.5vw, 55px);
+    aspect-ratio: 1;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 2px solid #FFD700;
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        #bd1539,
+        #650018
+    );
+
+    color: white;
+    font-size: clamp(14px, 1.8vw, 28px);
+
+    box-shadow:
+        0 0 10px #FFD700,
+        0 0 20px #FF950088;
+
+    cursor: pointer;
+    pointer-events: auto;
+
+    transform: translate(-50%, -50%);
+
+    transition: 0.3s;
+}
+
+.puntoInteractivo::before {
+    content: "";
+    position: absolute;
+    inset: -5px;
+
+    border: 2px solid #FFD700;
+    border-radius: 50%;
+
+    animation: pulsoMagico 2.5s infinite;
+}
+
+.puntoInteractivo:hover {
+    transform: translate(-50%, -50%) scale(1.2);
+
+    background: radial-gradient(
+        circle,
+        #FF1744,
+        #A80025
+    );
+
+    box-shadow:
+        0 0 15px #FFD700,
+        0 0 35px #FF9500;
+}
+
+@keyframes pulsoMagico {
+    0% {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: scale(1.7);
+        opacity: 0;
+    }
+}
+
+/* POSICIONES DE LOS OBJETOS */
+
+#puntoChimenea {
+    left: 21%;
+    top: 57%;
+}
+
+#puntoArbol {
+    left: 83%;
+    top: 35%;
+}
+
+#puntoRegalos {
+    left: 85%;
+    top: 76%;
+}
+
+#puntoChocolate {
+    left: 46%;
+    top: 77%;
+}
+
+#puntoVentana {
+    left: 55%;
+    top: 33%;
+}
+
+#puntoFotos {
+    left: 30%;
+    top: 24%;
+}
+
+#puntoCarta {
+    left: 60%;
+    top: 85%;
+}
+
+/* =========================
+   VENTANA DE MENSAJES
+========================= */
+
+#modal {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+
+    background: rgba(10, 0, 5, 0.75);
+    backdrop-filter: blur(8px);
+}
+
+.tarjetaModal {
+    position: relative;
+
+    width: 100%;
+    max-width: 500px;
+    max-height: 90dvh;
+    overflow-y: auto;
+
+    padding: 35px;
+
+    background: radial-gradient(
+        ellipse at top,
+        #B8173D,
+        #740B29,
+        #350013
+    );
+
+    border: 2px solid #FFD700;
+    border-radius: 24px;
+
+    box-shadow:
+        0 0 25px #FFD70055,
+        0 0 80px #FF174444;
+
+    text-align: center;
+
+    animation: aparecerModal 0.5s ease;
+}
+
+#cerrarModal {
+    position: absolute;
+    top: 15px;
+    right: 18px;
+
+    border: none;
+    background: transparent;
+
+    color: #FFD700;
+    font-size: 23px;
+    cursor: pointer;
+}
+
+#iconoModal {
+    font-size: 65px;
+    margin-bottom: 15px;
+
+    filter: drop-shadow(0 0 15px #FFD70088);
+}
+
+#tituloModal {
+    color: #FFE19A;
+    font-size: clamp(24px, 5vw, 34px);
+    font-style: normal;
+}
+
+.separadorModal {
+    width: 80%;
+    height: 2px;
+    margin: 20px auto;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #FFD700,
+        transparent
+    );
+}
+
+#mensajeModal {
+    color: #FFF3E6;
+    font-size: 18px;
+    line-height: 1.8;
+    margin: 20px 0;
+}
+
+#btnContinuar {
+    padding: 14px 22px;
+
+    background: linear-gradient(
+        135deg,
+        #FFF0A0,
+        #FFD700,
+        #E9A620
+    );
+
+    border: none;
+    border-radius: 10px;
+
+    color: #650018;
+    font-weight: bold;
+    font-size: 15px;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#btnContinuar:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 25px #FFD700;
+}
+
+@keyframes aparecerModal {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+#resplandorChimenea {
+    --intensidadFuego: 1;
+}
+
+@keyframes fuego {
+    0%, 100% {
+        opacity: 0.75;
+        transform: scale(0.95, 1);
+        filter: blur(8px)
+            brightness(var(--intensidadFuego));
+    }
+
+    20% {
+        opacity: 0.95;
+        transform: scale(1.05, 1.12);
+        filter: blur(6px)
+            brightness(var(--intensidadFuego));
+    }
+
+    40% {
+        opacity: 0.65;
+        transform: scale(0.98, 0.92);
+        filter: blur(9px)
+            brightness(var(--intensidadFuego));
+    }
+
+    60% {
+        opacity: 1;
+        transform: scale(1.08, 1.15);
+        filter: blur(7px)
+            brightness(var(--intensidadFuego));
+    }
+
+    80% {
+        opacity: 0.8;
+        transform: scale(1.02, 1.05);
+        filter: blur(8px)
+            brightness(var(--intensidadFuego));
+    }
+}
+
+/* =========================
+   CAMARA CINEMATOGRAFICA
+========================= */
+
+#escenario {
+    transform-origin: 56.5% 35%;
+
+    transition: transform 2.5s
+        cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+#escenario.zoomVentana {
+    transform: scale(3.2);
+}
+
+/* Ocultar los botones durante el zoom */
+
+#interacciones {
+    transition: opacity 0.6s ease;
+}
+
+#escenario.zoomVentana #interacciones {
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* =========================
+   ESCENA EXTERIOR
+========================= */
+
+#escenaExterior {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: #030918;
+
+    opacity: 0;
+
+    transition: opacity 0.45s ease-in-out;
+}
+
+#escenaExterior.visible {
+    opacity: 1;
+}
+
+#paisajeExterior {
+    position: relative;
+
+    width: min(100vw, 177.78dvh);
+    aspect-ratio: 16 / 9;
+
+    overflow: hidden;
+}
+
+#imagenPaisaje {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    user-select: none;
+    pointer-events: none;
+}
+
+#nieveExterior,
+#cieloNavideno {
+    position: absolute;
+    inset: 0;
+
+    overflow: hidden;
+    pointer-events: none;
+}
+
+#btnRegresar {
+    position: absolute;
+
+    bottom: 5%;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    padding: 14px 24px;
+
+    background: rgba(80, 0, 20, 0.85);
+
+    border: 1px solid #FFD700;
+    border-radius: 12px;
+
+    color: #FFE8B0;
+    font-family: Georgia, serif;
+    font-size: clamp(12px, 1.2vw, 18px);
+
+    backdrop-filter: blur(10px);
+
+    box-shadow: 0 0 20px #FFD70044;
+
+    cursor: pointer;
+    transition: 0.3s;
+
+    z-index: 20;
+}
+
+#btnRegresar:hover {
+    background: #A80025;
+
+    box-shadow: 0 0 25px #FFD70088;
+}
+
+/* =========================
+   NIEVE EXTERIOR
+========================= */
+
+#nieveExterior {
+    z-index: 2;
+}
+
+.copoExterior {
+    position: absolute;
+    top: -5%;
+
+    background: #ffffff;
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 4px #ffffff,
+        0 0 8px #a8dfff;
+
+    animation: nevadaExterior 8s linear infinite;
+}
+
+@keyframes nevadaExterior {
+    0% {
+        top: -5%;
+        transform: translateX(0);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: var(--opacidad);
+    }
+
+    50% {
+        transform: translateX(25px);
+    }
+
+    90% {
+        opacity: var(--opacidad);
+    }
+
+    100% {
+        top: 105%;
+        transform: translateX(-35px);
+        opacity: 0;
+    }
+}
+
+/* =========================
+   TRINEO VOLADOR
+========================= */
+
+#cieloNavideno {
+    z-index: 3;
+
+    clip-path: polygon(
+        19% 0%,
+        83% 0%,
+        83% 100%,
+        19% 100%
+    );
+}
+#vueloNavideno {
+    position: absolute;
+
+    top: 10%;
+    left: 0;
+
+    width: 100%;
+    height: 30%;
+
+    visibility: hidden;
+}
+
+#trineoVolador {
+    position: absolute;
+
+    width: 35%;
+    left: 0;
+    top: 0;
+
+    filter: drop-shadow(0 0 12px #FFD70055);
+
+    animation: flotarTrineo 2.8s
+        ease-in-out infinite;
+}
+
+#imagenTrineo {
+    display: block;
+    width: 100%;
+    height: auto;
+
+    user-select: none;
+    pointer-events: none;
+}
+
+/* ACTIVAR EL VUELO */
+
+#vueloNavideno.volando {
+    visibility: visible;
+
+    animation: recorrerCielo 24s
+        linear forwards;
+}
+
+/* RECORRIDO POR EL CIELO */
+
+@keyframes recorrerCielo {
+
+    0% {
+        transform: translateX(-40%);
+    }
+
+    35% {
+        transform: translateX(48%);
+    }
+
+    70% {
+        transform: translateX(65%);
+    }
+
+    100% {
+        transform: translateX(145%);
+    }
+}
+/* MOVIMIENTO NATURAL DEL TRINEO */
+
+@keyframes flotarTrineo {
+
+    0%, 100% {
+        transform: translateY(0) rotate(-1deg);
+    }
+
+    50% {
+        transform: translateY(-12px) rotate(1deg);
+    }
+}
+
+#nieveExterior {
+    clip-path: polygon(
+        19% 0%,
+        83% 0%,
+        83% 76%,
+        19% 76%
+    );
+}
+
+/* =========================
+   PANCARTA ROMANTICA
+========================= */
+
+/* =========================
+   PANCARTA ROMANTICA
+========================= */
+
+#pancartaVoladora {
+    position: absolute;
+
+    right: 88%;
+    top: 22%;
+
+    width: 110%;
+
+    transform-origin: 99% 50%;
+
+    pointer-events: none;
+
+    animation: balancearPancarta 3.2s
+        ease-in-out infinite;
+}
+
+#pancartaSVG {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    overflow: visible;
+
+    filter: drop-shadow(0 0 5px #FFD70055);
+}
+
+#mensajePancarta {
+    filter: drop-shadow(0 2px 2px #500018);
+}
+
+@keyframes balancearPancarta {
+
+    0%, 100% {
+        transform: rotate(-2deg);
+    }
+
+    50% {
+        transform: rotate(2deg);
+    }
+}
+
+/* =========================
+   REGALOS NAVIDEÑOS
+========================= */
+
+#escenaRegalos {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 25px;
+    overflow-y: auto;
+
+    background: radial-gradient(
+        ellipse at center,
+        #501329,
+        #20091c,
+        #080510
+    );
+}
+
+.contenidoRegalos {
+    text-align: center;
+    width: 100%;
+    max-width: 1000px;
+}
+
+.contenidoRegalos h1 {
+    color: #FFD700;
+    text-shadow: 0 0 25px #FFD70055;
+}
+
+.contenedorRegalos {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: clamp(15px, 5vw, 65px);
+
+    margin: 65px 0 40px;
+}
+
+.regalo {
+    position: relative;
+
+    width: clamp(75px, 18vw, 190px);
+    aspect-ratio: 1;
+
+    background: transparent;
+    border: none;
+
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.regaloRojo {
+    --colorRegalo: #FF1744;
+    --sombraRegalo: #800018;
+}
+
+.regaloVerde {
+    --colorRegalo: #00C853;
+    --sombraRegalo: #004D25;
+}
+
+.regaloVioleta {
+    --colorRegalo: #B026FF;
+    --sombraRegalo: #450080;
+}
+
+.cajaRegalo {
+    position: absolute;
+
+    bottom: 0;
+    left: 5%;
+
+    width: 90%;
+    height: 75%;
+
+    border-radius: 5px 5px 12px 12px;
+
+    background: linear-gradient(
+        110deg,
+        var(--sombraRegalo),
+        var(--colorRegalo),
+        var(--sombraRegalo)
+    );
+
+    box-shadow:
+        0 10px 25px #0008,
+        0 0 25px var(--colorRegalo);
+}
+
+.cajaRegalo::before,
+.tapaRegalo::before {
+    content: "";
+
+    position: absolute;
+    left: 40%;
+    top: 0;
+
+    width: 20%;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        #C89000,
+        #FFF2A0,
+        #FFD700,
+        #B88000
+    );
+}
+
+.tapaRegalo {
+    position: absolute;
+
+    top: 12%;
+    left: 0;
+
+    width: 100%;
+    height: 22%;
+
+    border-radius: 6px;
+
+    background: linear-gradient(
+        120deg,
+        var(--colorRegalo),
+        var(--sombraRegalo)
+    );
+
+    box-shadow: 0 5px 10px #0006;
+
+    z-index: 2;
+}
+
+.lazoRegalo {
+    position: absolute;
+
+    top: -18%;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    font-size: clamp(30px, 6vw, 80px);
+
+    z-index: 3;
+
+    filter: drop-shadow(0 0 8px #FFD70088);
+}
+
+.numeroRegalo {
+    position: absolute;
+
+    bottom: 12%;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    color: #FFF1B5;
+    font-size: 22px;
+    font-weight: bold;
+
+    text-shadow: 0 2px 5px #000;
+
+    z-index: 3;
+}
+
+.regalo:hover {
+    transform: translateY(-12px) scale(1.08);
+}
+
+#btnVolverRegalos {
+    padding: 14px 24px;
+
+    border: 1px solid #FFD700;
+    border-radius: 10px;
+
+    background: #750020;
+    color: #FFE8B0;
+
+    font-family: Georgia, serif;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#btnVolverRegalos:hover {
+    background: #C00035;
+    box-shadow: 0 0 20px #FFD70088;
+}
+
+/* =========================
+   APERTURA DE REGALOS
+========================= */
+
+.regalo.abriendo {
+    animation: temblarRegalo 0.6s ease;
+    pointer-events: none;
+}
+
+.regalo.abierto .tapaRegalo {
+    animation: abrirTapa 0.8s ease forwards;
+}
+
+.regalo.abierto .lazoRegalo {
+    animation: volarLazo 0.8s ease forwards;
+}
+
+.regalo.abierto .cajaRegalo {
+    box-shadow:
+        0 0 30px #FFD700,
+        0 0 60px #FF9500,
+        inset 0 0 30px #FFD700;
+}
+
+@keyframes temblarRegalo {
+
+    0%, 100% {
+        transform: rotate(0deg);
+    }
+
+    20%, 60% {
+        transform: rotate(-8deg) scale(1.05);
+    }
+
+    40%, 80% {
+        transform: rotate(8deg) scale(1.05);
+    }
+}
+
+@keyframes abrirTapa {
+
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-120%) rotate(-25deg);
+        opacity: 0;
+    }
+}
+
+@keyframes volarLazo {
+
+    0% {
+        transform: translateX(-50%);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(-100%, -100%)
+            rotate(-25deg);
+
+        opacity: 0;
+    }
+}
+
+/* PARTICULAS DORADAS */
+
+.particulaRegalo {
+    position: absolute;
+
+    left: 50%;
+    top: 35%;
+
+    width: 7px;
+    height: 7px;
+
+    background: #FFD700;
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 8px #FFFFFF,
+        0 0 15px #FFD700,
+        0 0 25px #FF9500;
+
+    pointer-events: none;
+    z-index: 10;
+
+    animation: explosionRegalo 1.2s ease-out forwards;
+}
+
+@keyframes explosionRegalo {
+
+    0% {
+        transform: translate(0, 0) scale(0.5);
+        opacity: 1;
+    }
+
+    30% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(var(--x), var(--y))
+            scale(0);
+
+        opacity: 0;
+    }
+}
+
+/* =========================
+   CARTA ROMANTICA
+========================= */
+
+#escenaCarta {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+
+    overflow-y: auto;
+
+    padding: 30px 20px;
+
+    background: radial-gradient(
+        ellipse at center,
+        #650C30,
+        #29091C,
+        #080510
+    );
+}
+
+.contenidoCarta {
+    position: relative;
+
+    width: 100%;
+    max-width: 750px;
+
+    margin: auto;
+
+    text-align: center;
+}
+
+.contenidoCarta h1 {
+    color: #FFD700;
+
+    text-shadow: 0 0 25px #FFD70055;
+}
+
+#contenedorSobre {
+    display: flex;
+    justify-content: center;
+
+    margin: 80px 0 30px;
+
+    perspective: 1000px;
+}
+
+#sobreCarta {
+    position: relative;
+
+    width: min(350px, 80vw);
+    aspect-ratio: 1.6;
+
+    background: transparent;
+    border: none;
+
+    cursor: pointer;
+
+    transition: transform 0.4s;
+}
+
+#sobreCarta:hover {
+    transform: scale(1.04);
+}
+
+.fondoSobre {
+    position: absolute;
+    inset: 0;
+
+    background: #750020;
+
+    border: 2px solid #D4AF37;
+    border-radius: 8px;
+
+    box-shadow:
+        0 0 25px #FFD70044,
+        0 15px 35px #0008;
+}
+
+.papelSobre {
+    position: absolute;
+
+    left: 8%;
+    bottom: 5%;
+
+    width: 84%;
+    height: 90%;
+
+    background: linear-gradient(
+        135deg,
+        #FFF9E5,
+        #E9CFA0
+    );
+
+    border: 1px solid #C5A36A;
+    border-radius: 5px;
+
+    transition: transform 1s ease;
+
+    z-index: 2;
+}
+
+.frenteSobre {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        135deg,
+        #FF1744,
+        #A80025,
+        #750020
+    );
+
+    clip-path: polygon(
+        0 0,
+        50% 55%,
+        100% 0,
+        100% 100%,
+        0 100%
+    );
+
+    border-radius: 8px;
+
+    z-index: 3;
+}
+
+.solapaSobre {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 58%;
+
+    background: linear-gradient(
+        180deg,
+        #D51A45,
+        #900020
+    );
+
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        50% 100%
+    );
+
+    transform-origin: top center;
+
+    transition: transform 0.8s ease;
+
+    z-index: 4;
+}
+
+.selloSobre {
+    position: absolute;
+
+    top: 48%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    width: 55px;
+    height: 55px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: radial-gradient(
+        circle,
+        #D51A45,
+        #750020
+    );
+
+    border: 2px solid #FFD700;
+    border-radius: 50%;
+
+    color: #FFD700;
+    font-size: 30px;
+
+    box-shadow:
+        0 0 15px #FFD70088,
+        0 4px 10px #0008;
+
+    z-index: 5;
+
+    transition: opacity 0.4s;
+}
+
+/* APERTURA DEL SOBRE */
+
+#sobreCarta.abierto {
+    pointer-events: none;
+}
+
+#sobreCarta.abierto .selloSobre {
+    opacity: 0;
+}
+
+#sobreCarta.abierto .solapaSobre {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+#sobreCarta.abierto .papelSobre {
+    transform: translateY(-65%);
+
+    transition-delay: 0.7s;
+}
+
+/* DISEÑO DEL PERGAMINO */
+
+#cartaRomantica {
+    position: relative;
+
+    width: 100%;
+    max-width: 600px;
+
+    margin: 35px auto;
+    padding: clamp(25px, 5vw, 50px);
+
+    background: radial-gradient(
+        ellipse at center,
+        #FFF9E8,
+        #F5E4BE,
+        #D8B880
+    );
+
+    border: 2px solid #C5A36A;
+    border-radius: 6px;
+
+    box-shadow:
+        0 0 30px #FFD70033,
+        0 15px 35px #0008;
+
+    animation: aparecerCarta 1s ease;
+}
+
+.decoracionCarta {
+    color: #A67C32;
+    font-size: 45px;
+}
+
+#cartaRomantica h2 {
+    color: #850020;
+
+    font-size: clamp(24px, 5vw, 35px);
+}
+
+#textoCarta {
+    color: #503525;
+
+    font-size: clamp(16px, 2vw, 20px);
+    line-height: 1.9;
+
+    white-space: pre-wrap;
+
+    text-align: left;
+}
+
+#firmaCarta {
+    color: #850020;
+
+    font-style: italic;
+    text-align: right;
+
+    line-height: 1.8;
+}
+
+#firmaCarta strong {
+    display: block;
+
+    font-size: 26px;
+}
+
+@keyframes aparecerCarta {
+
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+#btnVolverCarta {
+    padding: 14px 24px;
+
+    background: #750020;
+
+    border: 1px solid #FFD700;
+    border-radius: 10px;
+
+    color: #FFE8B0;
+
+    font-family: Georgia, serif;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#btnVolverCarta:hover {
+    background: #C00035;
+
+    box-shadow: 0 0 20px #FFD70088;
+}
+
+/* =========================
+   CORAZONES FLOTANTES
+========================= */
+
+#corazonesCarta {
+    position: fixed;
+    inset: 0;
+
+    overflow: hidden;
+    pointer-events: none;
+
+    z-index: -1;
+}
+
+.corazonFlotante {
+    position: absolute;
+    bottom: -10%;
+
+    color: var(--colorCorazon);
+
+    text-shadow:
+        0 0 10px var(--colorCorazon),
+        0 0 20px var(--colorCorazon);
+
+    animation: subirCorazon linear infinite;
+}
+
+@keyframes subirCorazon {
+
+    0% {
+        transform: translateX(0) rotate(-15deg);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 0.8;
+    }
+
+    50% {
+        transform: translateX(35px) rotate(15deg);
+    }
+
+    85% {
+        opacity: 0.8;
+    }
+
+    100% {
+        bottom: 110%;
+        transform: translateX(-35px) rotate(-15deg);
+        opacity: 0;
+    }
+}
+
+/* CURSOR DE ESCRITURA */
+
+#textoCarta.escribiendo::after {
+    content: "|";
+
+    color: #A80025;
+
+    animation: parpadearCursor 0.8s infinite;
+}
+
+@keyframes parpadearCursor {
+
+    0%, 100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+}
+
+/* APARICION DE LA FIRMA */
+
+#firmaCarta {
+    animation: aparecerFirma 1.5s ease;
+}
+
+@keyframes aparecerFirma {
+
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================
+   FRASCO DE RAZONES
+========================= */
+
+#escenaFrasco {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+
+    display: flex;
+    justify-content: center;
+
+    overflow-y: auto;
+
+    padding: 30px 20px;
+
+    background: radial-gradient(
+        ellipse at center,
+        #650C35,
+        #29091C,
+        #080510
+    );
+}
+
+.contenidoFrasco {
+    width: 100%;
+    max-width: 850px;
+
+    margin: auto;
+
+    text-align: center;
+}
+
+.contenidoFrasco h1 {
+    color: #FFD700;
+
+    font-size: clamp(30px, 5vw, 60px);
+
+    text-shadow: 0 0 25px #FFD70055;
+}
+
+#contenedorFrasco {
+    display: flex;
+    justify-content: center;
+
+    margin: 35px 0;
+}
+
+#frascoAmor {
+    position: relative;
+
+    width: min(230px, 65vw);
+    aspect-ratio: 0.8;
+
+    border: none;
+    background: transparent;
+
+    cursor: pointer;
+
+    transition: transform 0.4s;
+
+    filter: drop-shadow(0 0 25px #FF408155);
+}
+
+#frascoAmor:hover {
+    transform: scale(1.05) rotate(-2deg);
+}
+
+/* TAPA DORADA */
+
+#tapaFrasco {
+    position: absolute;
+
+    top: 0;
+    left: 15%;
+
+    width: 70%;
+    height: 13%;
+
+    background: repeating-linear-gradient(
+        90deg,
+        #A87500 0px,
+        #FFD700 5px,
+        #FFF1A0 8px,
+        #D49B00 12px
+    );
+
+    border: 2px solid #FFE19A;
+    border-radius: 12px 12px 5px 5px;
+
+    box-shadow:
+        0 4px 10px #0008,
+        0 0 15px #FFD70055;
+
+    z-index: 5;
+}
+
+/* CRISTAL DEL FRASCO */
+
+#cristalFrasco {
+    position: absolute;
+
+    top: 10%;
+    left: 0;
+
+    width: 100%;
+    height: 90%;
+
+    border: 3px solid #E8F8FF88;
+
+    border-radius: 35% 35% 18% 18%;
+
+    background: linear-gradient(
+        110deg,
+        #FFFFFF33,
+        #FFFFFF05,
+        #FFFFFF10,
+        #FFFFFF33
+    );
+
+    box-shadow:
+        inset 0 0 20px #FFFFFF22,
+        0 10px 25px #0008;
+
+    overflow: hidden;
+}
+
+#reflejoFrasco {
+    position: absolute;
+
+    top: 15%;
+    left: 8%;
+
+    width: 5%;
+    height: 65%;
+
+    background: linear-gradient(
+        transparent,
+        #FFFFFF99,
+        transparent
+    );
+
+    border-radius: 20px;
+
+    z-index: 3;
+}
+
+/* ETIQUETA ROMANTICA */
+
+#etiquetaFrasco {
+    position: absolute;
+
+    top: 48%;
+    left: 50%;
+
+    transform: translateX(-50%) rotate(-3deg);
+
+    width: 72%;
+
+    padding: 12px 5px;
+
+    background: linear-gradient(
+        135deg,
+        #FFF9E5,
+        #E9CFA0
+    );
+
+    border: 2px solid #C5A36A;
+    border-radius: 5px;
+
+    color: #850020;
+
+    font-family: Georgia, serif;
+
+    box-shadow: 0 4px 10px #0005;
+
+    z-index: 4;
+}
+
+#etiquetaFrasco small {
+    display: block;
+
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+#etiquetaFrasco strong {
+    display: block;
+
+    margin: 8px 0;
+
+    font-size: 18px;
+    font-style: italic;
+}
+
+#etiquetaFrasco > span {
+    font-size: 20px;
+}
+
+/* PAPELITOS DE COLORES */
+
+#papelitosFrasco {
+    position: absolute;
+    inset: 0;
+}
+
+.papelitoAmor {
+    position: absolute;
+
+    width: 23%;
+    height: 12%;
+
+    background: var(--colorPapel);
+
+    border: 1px solid #FFFFFF66;
+    border-radius: 4px;
+
+    box-shadow: 0 3px 5px #0005;
+
+    transform: rotate(var(--rotacion));
+}
+
+.papelitoAmor::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background: #00000018;
+
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        50% 65%
+    );
+}
+
+.papelitoAmor::after {
+    content: "♥";
+
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    color: #85002099;
+    font-size: 12px;
+}
+
+/* RAZON REVELADA */
+
+#razonRevelada {
+    max-width: 500px;
+
+    margin: 25px auto;
+    padding: 25px;
+
+    background: linear-gradient(
+        135deg,
+        #FFF9E5,
+        #E9CFA0
+    );
+
+    border: 2px solid #D4AF37;
+    border-radius: 8px;
+
+    box-shadow: 0 0 25px #FFD70044;
+}
+
+#numeroRazon {
+    color: #850020;
+
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+#textoRazon {
+    color: #650020;
+
+    font-size: clamp(18px, 3vw, 25px);
+    font-style: italic;
+
+    margin: 15px 0;
+}
+
+.corazonRazon {
+    color: #A80025;
+    font-size: 28px;
+}
+
+/* CONTADOR Y PROGRESO */
+
+#contadorRazones {
+    color: #FFE19A;
+
+    font-size: 15px;
+
+    margin: 20px 0 10px;
+}
+
+#barraRazones {
+    width: 85%;
+    max-width: 400px;
+    height: 10px;
+
+    margin: 0 auto 25px;
+
+    background: #FFFFFF22;
+
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#progresoRazones {
+    width: 0%;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        #FF1744,
+        #FF9500,
+        #FFD700
+    );
+
+    border-radius: 20px;
+
+    transition: width 0.5s ease;
+}
+
+/* BOTONES */
+
+#btnSacarRazon,
+#btnVolverFrasco {
+    display: block;
+
+    margin: 15px auto;
+    padding: 14px 25px;
+
+    border: 1px solid #FFD700;
+    border-radius: 10px;
+
+    font-family: Georgia, serif;
+    font-size: 15px;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#btnSacarRazon {
+    background: linear-gradient(
+        135deg,
+        #FFF1A0,
+        #FFD700,
+        #D49B00
+    );
+
+    color: #650020;
+
+    font-weight: bold;
+}
+
+#btnVolverFrasco {
+    background: #750020;
+    color: #FFE8B0;
+}
+
+#btnSacarRazon:hover,
+#btnVolverFrasco:hover {
+    transform: scale(1.05);
+
+    box-shadow: 0 0 25px #FFD70088;
+}
+
+/* RAZON REVELADA */
+
+#razonRevelada {
+    max-width: 500px;
+
+    margin: 25px auto;
+    padding: 25px;
+
+    background: linear-gradient(
+        135deg,
+        #FFF9E5,
+        #E9CFA0
+    );
+
+    border: 2px solid #D4AF37;
+    border-radius: 8px;
+
+    box-shadow: 0 0 25px #FFD70044;
+}
+
+#numeroRazon {
+    color: #850020;
+
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+#textoRazon {
+    color: #650020;
+
+    font-size: clamp(18px, 3vw, 25px);
+    font-style: italic;
+
+    margin: 15px 0;
+}
+
+.corazonRazon {
+    color: #A80025;
+    font-size: 28px;
+}
+
+/* CONTADOR Y PROGRESO */
+
+#contadorRazones {
+    color: #FFE19A;
+
+    font-size: 15px;
+
+    margin: 20px 0 10px;
+}
+
+#barraRazones {
+    width: 85%;
+    max-width: 400px;
+    height: 10px;
+
+    margin: 0 auto 25px;
+
+    background: #FFFFFF22;
+
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#progresoRazones {
+    width: 0%;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        #FF1744,
+        #FF9500,
+        #FFD700
+    );
+
+    border-radius: 20px;
+
+    transition: width 0.5s ease;
+}
+
+/* BOTONES */
+
+#btnSacarRazon,
+#btnVolverFrasco {
+    display: block;
+
+    margin: 15px auto;
+    padding: 14px 25px;
+
+    border: 1px solid #FFD700;
+    border-radius: 10px;
+
+    font-family: Georgia, serif;
+    font-size: 15px;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#btnSacarRazon {
+    background: linear-gradient(
+        135deg,
+        #FFF1A0,
+        #FFD700,
+        #D49B00
+    );
+
+    color: #650020;
+
+    font-weight: bold;
+}
+
+#btnVolverFrasco {
+    background: #750020;
+    color: #FFE8B0;
+}
+
+#btnSacarRazon:hover,
+#btnVolverFrasco:hover {
+    transform: scale(1.05);
+
+    box-shadow: 0 0 25px #FFD70088;
+}
+
+/* ANIMACION DEL FRASCO */
+
+#frascoAmor.agitando {
+    animation: agitarFrasco 0.7s ease;
+    pointer-events: none;
+}
+
+@keyframes agitarFrasco {
+
+    0%, 100% {
+        transform: rotate(0);
+    }
+
+    20%, 60% {
+        transform: rotate(-10deg) scale(1.05);
+    }
+
+    40%, 80% {
+        transform: rotate(10deg) scale(1.05);
+    }
+}
+
+/* APERTURA DE LA TAPA */
+
+#frascoAmor.destapado #tapaFrasco {
+    animation: destaparFrasco 1.2s ease;
+}
+
+@keyframes destaparFrasco {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    40%, 70% {
+        transform: translateY(-45px) rotate(-15deg);
+    }
+}
+
+/* PAPELITO VOLADOR */
+
+.papelitoVolador {
+    position: absolute;
+
+    top: 15%;
+    left: 40%;
+
+    width: 55px;
+    height: 35px;
+
+    background: var(--colorPapel);
+
+    border: 2px solid #FFFFFF88;
+    border-radius: 5px;
+
+    box-shadow: 0 0 20px var(--colorPapel);
+
+    z-index: 10;
+
+    pointer-events: none;
+
+    animation: sacarPapelito 1.2s ease forwards;
+}
+
+@keyframes sacarPapelito {
+
+    0% {
+        transform: translateY(30px) scale(0.5);
+        opacity: 0;
+    }
+
+    40% {
+        transform: translateY(-100px) rotate(-25deg);
+        opacity: 1;
+    }
+
+    70% {
+        transform: translateY(-130px) rotate(20deg) scale(1.3);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-150px) scale(2);
+        opacity: 0;
+    }
+}
+
+/* APERTURA DEL MENSAJE */
+
+#razonRevelada.revelando {
+    animation: desplegarRazon 0.8s ease;
+}
+
+@keyframes desplegarRazon {
+
+    from {
+        opacity: 0;
+        transform: scaleY(0.05) rotate(-3deg);
+    }
+
+    to {
+        opacity: 1;
+        transform: scaleY(1) rotate(0);
+    }
+}
+
+#btnSacarRazon:disabled,
+#frascoAmor:disabled {
+    cursor: default;
+}
+
+#btnSacarRazon:disabled {
+    opacity: 0.6;
+}
+
+/* PARTICULAS MAGICAS */
+
+.particulaFrasco {
+    position: absolute;
+
+    top: 10%;
+    left: 50%;
+
+    color: var(--colorParticula);
+
+    font-size: 18px;
+
+    text-shadow: 0 0 12px var(--colorParticula);
+
+    pointer-events: none;
+
+    z-index: 15;
+
+    animation: magiaFrasco 1.5s ease-out forwards;
+}
+
+@keyframes magiaFrasco {
+
+    0% {
+        transform: translate(0, 0) scale(0.3);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(var(--x), var(--y)) scale(0.1);
+        opacity: 0;
+    }
+}
+
+/* =====================================
+   ADAPTACION PARA CELULARES
+===================================== */
+
+@media (max-width: 768px) {
+
+    /* PANTALLA DE BIENVENIDA */
+
+    .contenido-bienvenida {
+        padding: 25px;
+    }
+
+    .contenido-bienvenida h1 {
+        font-size: clamp(35px, 9vw, 60px);
+    }
+
+    .contenido-bienvenida h2 {
+        font-size: 22px;
+    }
+
+    .subtitulo {
+        font-size: 10px;
+        letter-spacing: 3px;
+    }
+
+    p {
+        font-size: 16px;
+        line-height: 1.7;
+        margin: 20px 0;
+    }
+
+    #btnEntrar {
+        padding: 15px 22px;
+        font-size: 15px;
+    }
+
+    /* BOTONES INTERACTIVOS */
+
+    .puntoInteractivo {
+        width: clamp(28px, 7vw, 42px);
+        font-size: clamp(14px, 4vw, 22px);
+    }
+
+    .puntoInteractivo::before {
+        inset: -3px;
+    }
+
+    /* VENTANAS DE MENSAJES */
+
+    .tarjetaModal {
+        padding: 25px 20px;
+        max-height: 85dvh;
+        border-radius: 18px;
+    }
+
+    #iconoModal {
+        font-size: 50px;
+    }
+
+    #mensajeModal {
+        font-size: 16px;
+    }
+
+    /* REGALOS */
+
+    #escenaRegalos {
+        padding: 20px 15px;
+        align-items: flex-start;
+    }
+
+    .contenidoRegalos {
+        margin: auto;
+    }
+
+    .contenidoRegalos h1 {
+        font-size: clamp(30px, 9vw, 50px);
+    }
+
+    .contenedorRegalos {
+        gap: 18px;
+        margin: 50px 0 30px;
+    }
+
+    .regalo {
+        width: clamp(65px, 23vw, 130px);
+    }
+
+    /* CARTA ROMANTICA */
+
+    #escenaCarta {
+        padding: 25px 15px;
+    }
+
+    .contenidoCarta h1 {
+        font-size: clamp(30px, 9vw, 50px);
+    }
+
+    #contenedorSobre {
+        margin: 65px 0 25px;
+    }
+
+    #cartaRomantica {
+        padding: 25px 20px;
+    }
+
+    #textoCarta {
+        font-size: 16px;
+        line-height: 1.8;
+    }
+
+    /* FRASCO DE RAZONES */
+
+    #escenaFrasco {
+        padding: 25px 15px;
+    }
+
+    .contenidoFrasco h1 {
+        font-size: clamp(28px, 8vw, 45px);
+    }
+
+    #frascoAmor {
+        width: min(200px, 55vw);
+    }
+
+    #razonRevelada {
+        padding: 20px;
+    }
+
+    #textoRazon {
+        font-size: 18px;
+    }
+
+    /* PAISAJE EXTERIOR */
+
+    #btnRegresar {
+        padding: 8px 12px;
+        font-size: 11px;
+        white-space: nowrap;
+        bottom: 3%;
+    }
+
+}
+
+/* CELULARES EN POSICION HORIZONTAL */
+
+@media (orientation: landscape) and (max-height: 500px) {
+
+    .contenido-bienvenida {
+        padding: 15px;
+    }
+
+    .contenido-bienvenida h1 {
+        font-size: 40px;
+        margin-top: 10px;
+    }
+
+    .contenido-bienvenida h2 {
+        font-size: 20px;
+    }
+
+    .contenido-bienvenida p {
+        font-size: 15px;
+        margin: 15px 0;
+    }
+
+    #escenaRegalos,
+    #escenaCarta,
+    #escenaFrasco {
+        padding: 20px;
+        overflow-y: auto;
+    }
+
+    .contenidoRegalos h1,
+    .contenidoCarta h1,
+    .contenidoFrasco h1 {
+        font-size: 35px;
+    }
+
+    .contenedorRegalos {
+        margin: 40px 0 20px;
+    }
+
+    .regalo {
+        width: 100px;
+    }
+
+    #sobreCarta {
+        width: 230px;
+    }
+
+    #frascoAmor {
+        width: 170px;
+    }
+
+    .puntoInteractivo {
+        width: clamp(25px, 8dvh, 40px);
+        font-size: clamp(13px, 4dvh, 20px);
+    }
+
+}
+
+/* AVISO DE ORIENTACION */
+
+#avisoOrientacion {
+    display: none;
+}
+
+@media (max-width: 768px) and (orientation: portrait) {
+
+    #avisoOrientacion {
+        position: absolute;
+
+        bottom: 8%;
+        left: 50%;
+
+        transform: translateX(-50%);
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        width: 85%;
+        max-width: 350px;
+
+        padding: 15px;
+
+        text-align: center;
+
+        background: #75002055;
+
+        border: 1px solid #FFD70055;
+        border-radius: 12px;
+    }
+
+    #avisoOrientacion span {
+        display: inline-block;
+
+        font-size: 35px;
+
+        animation: girarCelular 3s ease infinite;
+    }
+
+    #avisoOrientacion p {
+        color: #FFE19A;
+        font-size: 13px;
+        margin: 10px 0 0;
+    }
+
+}
+
+@keyframes girarCelular {
+
+    0%, 20% {
+        transform: rotate(0deg);
+    }
+
+    50%, 70% {
+        transform: rotate(90deg);
+    }
+
+    100% {
+        transform: rotate(0deg);
+    }
+
+}
+
+/* RESPLANDOR NATURAL DE LA LUNA */
+
+#resplandorLuna {
+    position: absolute;
+
+    top: 18%;
+    left: 72%;
+
+    width: 18%;
+    aspect-ratio: 1;
+
+    transform: translate(-50%, -50%);
+
+    background: radial-gradient(
+        circle,
+        rgba(255, 255, 240, 0.65) 0%,
+        rgba(220, 235, 255, 0.30) 15%,
+        rgba(170, 205, 255, 0.15) 35%,
+        rgba(130, 175, 255, 0.05) 55%,
+        transparent 75%
+    );
+
+    border-radius: 50%;
+
+    mix-blend-mode: screen;
+
+    filter: blur(5px);
+
+    pointer-events: none;
+
+    z-index: 1;
+
+    animation: brilloLunar 8s ease-in-out infinite;
+}
+
+@keyframes brilloLunar {
+
+    0%, 100% {
+        opacity: 0.65;
+        transform: translate(-50%, -50%) scale(1);
+    }
+
+    50% {
+        opacity: 0.85;
+        transform: translate(-50%, -50%) scale(1.08);
+    }
+
+}

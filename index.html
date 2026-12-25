@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Christmas With You</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <!-- Pantalla de bienvenida -->
+    <section id="bienvenida">
+        <div class="contenido-bienvenida">
+
+            <span class="subtitulo">holi, fer</span>
+
+            <h1>Feliz Navidad</h1>
+
+            <h2>con mucho cariño, de Gabriel.</h2>
+
+            <p>
+                Espero te guste.
+            </p>
+
+            <button id="btnEntrar">
+                Entrar
+            </button>
+
+        </div>
+    </section>
+
+    <!-- Escenario principal -->
+    <main id="cabana" class="oculto">
+
+        <div id="escenario">
+
+            <img
+                src="assets/images/cabana.png"
+                id="imagenCabana"
+                alt="Nuestra cabaña navideña"
+            >
+
+            <!-- Efectos ambientales -->
+            <div id="nieve"></div>
+            <div id="lucesNavidenas"></div>
+            <div id="resplandorChimenea"></div>
+            <div id="brasas"></div>
+
+            <!-- Objetos interactivos -->
+            <div id="interacciones">
+
+        <button class="puntoInteractivo"
+            id="puntoChimenea"
+            aria-label="Chimenea">
+            🔥
+        </button>
+
+        <button class="puntoInteractivo"
+            id="puntoArbol"
+            aria-label="Árbol navideño">
+            🎄
+        </button>
+
+        <button class="puntoInteractivo"
+            id="puntoRegalos"
+            aria-label="Regalos">
+            🎁
+        </button>
+
+        <button class="puntoInteractivo"
+            id="puntoChocolate"
+            aria-label="Chocolate caliente">
+            ☕
+        </button>
+
+        <button class="puntoInteractivo"
+            id="puntoVentana"
+            aria-label="Ventana">
+            ❄️
+        </button>
+
+        <button class="puntoInteractivo" id="puntoFotos"
+         aria-label="Razones para amarte">❤️</button>
+
+        <button class="puntoInteractivo"
+            id="puntoCarta"
+            aria-label="Carta romántica">
+            💌
+        </button>
+
+    </div>
+
+        </div>
+
+        <div id="avisoOrientacion">
+
+            <span>📱</span>
+
+            <p>
+                Gira tu celular para disfrutar mejor
+                de nuestra pequeña cabaña.
+            </p>
+
+        </div>
+
+    </main>
+
+    <!-- ESCENA EXTERIOR -->
+
+    <section id="escenaExterior" class="oculto">
+
+        <div id="paisajeExterior">
+
+            <img
+                src="assets/images/paisaje.png"
+                id="imagenPaisaje"
+                alt="Nuestra noche de Navidad">
+                <div id="resplandorLuna"></div>
+
+            <div id="nieveExterior"></div>
+
+            <div id="cieloNavideno">
+
+    <div id="vueloNavideno">
+
+        <div id="trineoVolador">
+
+            <!-- Pancarta romantica -->
+
+            <div id="pancartaVoladora">
+
+    <svg
+        id="pancartaSVG"
+        viewBox="0 0 500 140"
+        xmlns="http://www.w3.org/2000/svg">
+
+        <defs>
+
+            <linearGradient id="colorTela">
+
+                <stop offset="0%" stop-color="#800020"/>
+                <stop offset="30%" stop-color="#FF1744"/>
+                <stop offset="60%" stop-color="#A80025"/>
+                <stop offset="85%" stop-color="#E51B43"/>
+                <stop offset="100%" stop-color="#800020"/>
+
+            </linearGradient>
+
+        </defs>
+
+        <!-- Cuerdas conectadas a la tela -->
+
+        <path
+            d="M440 25 L495 70 L440 115"
+            fill="none"
+            stroke="#E8BD65"
+            stroke-width="2.5"/>
+
+        <!-- Tela animada -->
+
+        <path
+            id="telaOndulada"
+            fill="url(#colorTela)"
+            stroke="#FFD700"
+            stroke-width="3"
+            d="M440 25
+               C300 5 160 45 10 25
+               L30 70
+               L10 115
+               C160 135 300 95 440 115
+               Z">
+
+            <animate
+                attributeName="d"
+                dur="2.8s"
+                repeatCount="indefinite"
+                values="
+                M440 25 C300 5 160 45 10 25 L30 70 L10 115 C160 135 300 95 440 115 Z;
+
+                M440 25 C300 45 160 5 10 40 L30 85 L10 130 C160 95 300 135 440 115 Z;
+
+                M440 25 C300 5 160 45 10 25 L30 70 L10 115 C160 135 300 95 440 115 Z
+                "/>
+
+        </path>
+
+        <!-- Mensaje romantico -->
+
+        <text
+            id="mensajePancarta"
+            x="230"
+            y="80"
+            text-anchor="middle"
+            fill="#FFF1B5"
+            font-family="Georgia"
+            font-size="32"
+            font-weight="bold"
+            font-style="italic">
+
+            Feliz Navidad, Fer.
+
+            <animate
+                attributeName="y"
+                values="80;85;80"
+                dur="2.8s"
+                repeatCount="indefinite"/>
+
+        </text>
+
+    </svg>
+
+</div>
+
+            <!-- Trineo -->
+
+            <img
+                src="assets/images/trineo.png"
+                id="imagenTrineo"
+                alt="Papá Noel volando con sus renos">
+
+        </div>
+
+    </div>
+
+</div>
+
+            <button id="btnRegresar">
+                ← Volver
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- Ventana de mensajes -->
+
+    <div id="modal" class="oculto">
+
+        <div class="tarjetaModal">
+
+            <button id="cerrarModal"
+                aria-label="Cerrar">
+                ✕
+            </button>
+
+            <div id="iconoModal"></div>
+
+            <h2 id="tituloModal"></h2>
+
+            <div class="separadorModal"></div>
+
+            <p id="mensajeModal"></p>
+
+            <button id="btnContinuar">
+                Volver
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- REGALOS NAVIDEÑOS -->
+
+<section id="escenaRegalos" class="oculto">
+
+    <div class="contenidoRegalos">
+
+        <span class="subtitulo">
+            Una sorpresa para ti
+        </span>
+
+        <h1>Abre uno</h1>
+
+        <p>
+            Interesante.. no?
+        </p>
+
+        <div class="contenedorRegalos">
+
+            <button class="regalo regaloRojo" data-regalo="0">
+                <span class="tapaRegalo"></span>
+                <span class="cajaRegalo"></span>
+                <span class="lazoRegalo">🎀</span>
+                <span class="numeroRegalo">1</span>
+            </button>
+
+            <button class="regalo regaloVerde" data-regalo="1">
+                <span class="tapaRegalo"></span>
+                <span class="cajaRegalo"></span>
+                <span class="lazoRegalo">🎀</span>
+                <span class="numeroRegalo">2</span>
+            </button>
+
+            <button class="regalo regaloVioleta" data-regalo="2">
+                <span class="tapaRegalo"></span>
+                <span class="cajaRegalo"></span>
+                <span class="lazoRegalo">🎀</span>
+                <span class="numeroRegalo">3</span>
+            </button>
+
+        </div>
+
+        <p id="instruccionRegalos">
+            Presiona un regalo para abrir tu sorpresa.
+        </p>
+
+        <button id="btnVolverRegalos">
+            ← Volver
+        </button>
+
+    </div>
+
+</section>
+
+<!-- CARTA ROMANTICA -->
+
+<section id="escenaCarta" class="oculto">
+
+    <div class="contenidoCarta">
+
+        <span class="subtitulo">
+            Para vos, Fer.
+        </span>
+
+        <h1>Feliz noche buena</h1>
+
+        <div id="contenedorSobre">
+
+            <button id="sobreCarta" aria-label="Abrir carta">
+
+                <span class="fondoSobre"></span>
+
+                <span class="papelSobre"></span>
+
+                <span class="frenteSobre"></span>
+
+                <span class="solapaSobre"></span>
+
+                <span class="selloSobre">♥</span>
+
+            </button>
+
+        </div>
+
+        <p id="instruccionCarta">
+            Presiona el corazón.
+        </p>
+
+        <article id="cartaRomantica" class="oculto">
+
+            <span class="decoracionCarta">❦</span>
+
+            <h2>Querida Fer</h2>
+
+            <p id="textoCarta"></p>
+
+            <div id="firmaCarta" class="oculto">
+
+                Con todo mi cariño,
+
+                <strong>Gabriel ♡</strong>
+
+            </div>
+
+        </article>
+
+        <div id="corazonesCarta"></div>
+
+        <button id="btnVolverCarta">
+            ← Volver
+        </button>
+
+    </div>
+
+</section>
+
+<!-- FRASCO DE RAZONES -->
+
+<section id="escenaFrasco" class="oculto">
+
+    <div class="contenidoFrasco">
+
+        <span class="subtitulo">
+            ...
+        </span>
+
+        <h1>A veces es importante mencionar..</h1>
+
+        <p>
+            Te quiero por muchas razones Fer,
+            pero hoy quiero mencionarte 25 de ellas.
+        </p>
+
+        <div id="contenedorFrasco">
+
+            <button id="frascoAmor"
+                aria-label="Sacar un papelito">
+
+                <span id="tapaFrasco"></span>
+
+                <span id="cristalFrasco">
+
+                    <span id="papelitosFrasco"></span>
+
+                    <span id="reflejoFrasco"></span>
+
+                </span>
+
+                <span id="etiquetaFrasco">
+
+                    <small>PARA FERNANDA</small>
+
+                    <strong>Rrebusca en mí</strong>
+
+                    <span>♥</span>
+
+                </span>
+
+            </button>
+
+        </div>
+
+        <div id="razonRevelada" class="oculto">
+
+            <span id="numeroRazon"></span>
+
+            <p id="textoRazon"></p>
+
+            <span class="corazonRazon">♥</span>
+
+        </div>
+
+        <p id="contadorRazones">
+            0 de 25 razones descubiertas
+        </p>
+
+        <div id="barraRazones">
+            <div id="progresoRazones"></div>
+        </div>
+
+        <button id="btnSacarRazon">
+            Sacar un papelito ♡
+        </button>
+
+        <button id="btnVolverFrasco">
+            ← Volver
+        </button>
+
+    </div>
+
+</section>
+
+</body>
+</html>
